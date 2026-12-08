@@ -10,15 +10,15 @@ export default function AdminCommunications() {
   const list = db.communications.filter(c => `${c.customer} ${c.reference} ${c.type}`.toLowerCase().includes(q.toLowerCase()));
   return (
     <div className="space-y-5">
-      <div><h2 className="font-serif text-3xl text-cream">Communications</h2>
-      <p className="mt-1 text-sm leading-relaxed text-muted2">A local record of demo communication events. This system does not send email or WhatsApp messages — records are created when a portal enquiry is prepared, and delivery happens only when the customer presses Send in WhatsApp.</p></div>
-      <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search customer, reference or type…" aria-label="Search communications" className="w-full max-w-md rounded-full border border-line bg-charcoal/70 px-5 py-3 text-sm text-cream placeholder:text-muted2 focus:border-sage focus:outline-none" />
-      {list.length === 0 ? <Empty title="No communication records match" body="Records appear here when members prepare enquiries in the demo." /> :
+      <div><h2 className="font-display text-3xl text-ink">Communications</h2>
+      <p className="mt-1 text-sm leading-relaxed text-muted">A record of member communications. Records are created when a portal enquiry is prepared — the message itself is sent only when the member presses Send in WhatsApp.</p></div>
+      <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search customer, reference or type…" aria-label="Search communications" className="w-full max-w-md rounded-full border border-line bg-white px-5 py-3 text-sm text-ink placeholder:text-muted focus:border-brass focus:outline-none" />
+      {list.length === 0 ? <Empty title="No communication records match" body="Records appear here when members prepare enquiries." /> :
       <div className="space-y-3">{list.map(c => (
         <article key={c.id} className={`${cardCls} p-5`}>
-          <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-medium text-cream">{c.customer} <span className="font-mono text-xs text-sage ml-2">{c.reference}</span></h3><Badge>{c.status}</Badge></div>
-          <p className="mt-1 text-sm text-muted2">{c.type} · {fmtDateTime(c.date)}</p>
-          <p className="mt-2 text-sm leading-relaxed text-muted2">{c.notes}</p>
+          <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-medium text-ink">{c.customer} <span className="font-mono text-xs text-brass ml-2">{c.reference}</span></h3><Badge>{c.status}</Badge></div>
+          <p className="mt-1 text-sm text-muted">{c.type} · {fmtDateTime(c.date)}</p>
+          <p className="mt-2 text-sm leading-relaxed text-muted">{c.notes}</p>
         </article>))}</div>}
     </div>
   );

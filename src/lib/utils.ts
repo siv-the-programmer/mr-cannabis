@@ -42,13 +42,18 @@ Thank you.`;
 }
 export const waLink = (intl: string, message: string) => `https://wa.me/${intl.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
 export const statusTone: Record<string, string> = {
-  Approved: "bg-emerald-900/60 text-emerald-200 border-emerald-700/60",
-  Pending: "bg-amber-900/50 text-amber-200 border-amber-700/60",
-  "Under Review": "bg-sky-900/50 text-sky-200 border-sky-700/60",
-  Rejected: "bg-red-900/50 text-red-200 border-red-700/60",
-  Suspended: "bg-zinc-800 text-zinc-300 border-zinc-600",
-  New: "bg-amber-900/50 text-amber-200 border-amber-700/60",
-  Reviewing: "bg-sky-900/50 text-sky-200 border-sky-700/60",
-  Responded: "bg-emerald-900/60 text-emerald-200 border-emerald-700/60",
-  Closed: "bg-zinc-800 text-zinc-300 border-zinc-600",
+  Approved: "bg-[#E7EBE3] text-[#33402C] border-[#C9D2BC]",
+  Pending: "bg-[#FAF0D7] text-[#7A5A12] border-[#EAD9A8]",
+  "Under Review": "bg-[#E8EFF7] text-[#2B5379] border-[#C4D6EA]",
+  Rejected: "bg-[#FBEAE8] text-[#9B2C24] border-[#F0C9C4]",
+  Suspended: "bg-black/[0.04] text-muted border-line",
+  New: "bg-[#FAF0D7] text-[#7A5A12] border-[#EAD9A8]",
+  Reviewing: "bg-[#E8EFF7] text-[#2B5379] border-[#C4D6EA]",
+  Responded: "bg-[#E7EBE3] text-[#33402C] border-[#C9D2BC]",
+  "Out for delivery": "bg-ink text-white border-ink",
+  Delivered: "bg-[#E7EBE3] text-[#33402C] border-[#C9D2BC]",
+  Closed: "bg-black/[0.04] text-muted border-line",
 };
+
+export const fmtGps = (lat: number, lng: number) => `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+export const mapsUrl = (lat: number, lng: number) => `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;

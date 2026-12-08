@@ -20,49 +20,49 @@ export default function AdminSettings() {
   const saveCat = (e: React.FormEvent) => { e.preventDefault(); if (!editingCat) return;
     setDB(d => { const c = d.catalogue.find(x => x.id === editingCat.id); if (c) Object.assign(c, { name: cat.name.trim(), price: Number(cat.price), category: cat.category, composition: cat.composition.split("\n").map(x => x.trim()).filter(Boolean), extras: cat.extras.split("\n").map(x => x.trim()).filter(Boolean) }); return d; });
     setEditingCat(null); flash("Catalogue listing updated on the public menu."); };
-  const chk = "h-4 w-4 accent-[#A5CE8B]";
+  const chk = "h-4 w-4 accent-[#141412]";
   return (
     <div className="space-y-6">
-      <div><h2 className="font-serif text-3xl text-cream">Business Settings</h2><p className="mt-1 text-sm text-muted2">All demo settings persist in LocalStorage and apply across the site immediately.</p></div>
+      <div><h2 className="font-display text-3xl text-ink">Business Settings</h2><p className="mt-1 text-sm text-muted">Settings save on this device and apply across the site, portal and admin immediately.</p></div>
       <form onSubmit={save} className={cardCls + " p-6"}>
-        <h3 className="font-serif text-xl text-cream">Brand & contact</h3>
+        <h3 className="font-display text-xl text-ink">Brand & contact</h3>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <Field label="Business name"><input className={inputCls} value={f.businessName} onChange={e => setF({ ...f, businessName: e.target.value })} /></Field>
           <Field label="Contact email (placeholder — editable)"><input className={inputCls} value={f.contactEmail} onChange={e => setF({ ...f, contactEmail: e.target.value })} /></Field>
           <Field label="WhatsApp display number"><input className={inputCls} value={f.whatsappDisplay} onChange={e => setF({ ...f, whatsappDisplay: e.target.value })} /></Field>
           <Field label="WhatsApp international format (digits only)"><input className={inputCls} value={f.whatsappIntl} onChange={e => setF({ ...f, whatsappIntl: e.target.value })} placeholder="27692803838" /></Field>
         </div>
-        <div className="mt-4 flex items-center gap-4 rounded-2xl border border-line p-4"><Logo compact /><p className="text-xs text-muted2">Wordmark preview — brand colours live in Brand & colours (see README: tailwind.config.ts + globals.css).</p></div>
-        <h3 className="mt-8 font-serif text-xl text-cream">Website content</h3>
+        <div className="mt-4 flex items-center gap-4 rounded-2xl border border-line p-4"><Logo compact /><p className="text-xs text-muted">Wordmark preview — brand colours live in Brand & colours (see README: tailwind.config.ts + globals.css).</p></div>
+        <h3 className="mt-8 font-display text-xl text-ink">Website content</h3>
         <div className="mt-4 space-y-4">
           <Field label="Announcement bar text"><input className={inputCls} value={f.announcement} onChange={e => setF({ ...f, announcement: e.target.value })} /></Field>
-          <label className="flex items-center gap-2 text-sm text-cream"><input type="checkbox" className={chk} checked={f.announcementEnabled} onChange={e => setF({ ...f, announcementEnabled: e.target.checked })} />Show announcement bar</label>
+          <label className="flex items-center gap-2 text-sm text-ink"><input type="checkbox" className={chk} checked={f.announcementEnabled} onChange={e => setF({ ...f, announcementEnabled: e.target.checked })} />Show announcement bar</label>
           <Field label="Footer brand description"><textarea rows={2} className={inputCls} value={f.footerText} onChange={e => setF({ ...f, footerText: e.target.value })} /></Field>
           <Field label="Minimum registration age (configurable eligibility)"><input type="number" min={0} max={25} className={inputCls} value={f.minimumAge} onChange={e => setF({ ...f, minimumAge: Number(e.target.value) })} /></Field>
         </div>
-        <h3 className="mt-8 font-serif text-xl text-cream">Flyer promotion</h3>
-        <p className="mt-2 text-sm text-muted2 leading-relaxed">The supplied flyer advertises a 1–31 December special with no year. It stays <strong className="text-cream">disabled by default</strong>; enable only when the owner confirms the dates.</p>
+        <h3 className="mt-8 font-display text-xl text-ink">Flyer promotion</h3>
+        <p className="mt-2 text-sm text-muted leading-relaxed">The supplied flyer advertises a 1–31 December special with no year. It stays <strong className="text-ink">disabled by default</strong>; enable only when the owner confirms the dates.</p>
         <div className="mt-4 space-y-3">
-          <label className="flex items-center gap-2 text-sm text-cream"><input type="checkbox" className={chk} checked={f.promotionEnabled} onChange={e => setF({ ...f, promotionEnabled: e.target.checked })} />Show promotion banner on the Menu page</label>
+          <label className="flex items-center gap-2 text-sm text-ink"><input type="checkbox" className={chk} checked={f.promotionEnabled} onChange={e => setF({ ...f, promotionEnabled: e.target.checked })} />Show promotion banner on the Menu page</label>
           <Field label="Promotion text"><input className={inputCls} value={f.promotionText} onChange={e => setF({ ...f, promotionText: e.target.value })} /></Field>
         </div>
         <button type="submit" className={`${btnPrimary} mt-7`}>Save settings</button>
       </form>
 
       <section className={cardCls + " p-6"}>
-        <h3 className="font-serif text-xl text-cream inline-flex items-center gap-2"><Leaf className="h-5 w-5 text-sage" />Catalogue settings</h3>
-        <p className="mt-2 text-sm text-muted2">Edit demo catalogue information (names, prices, composition, extras). Preserve flyer accuracy — the owner confirms any spelling before live launch.</p>
+        <h3 className="font-display text-xl text-ink inline-flex items-center gap-2"><Leaf className="h-5 w-5 text-brass" />Catalogue settings</h3>
+        <p className="mt-2 text-sm text-muted">Edit catalogue information (names, prices, composition, extras). Preserve flyer accuracy — the owner confirms any spelling before live launch.</p>
         <div className="mt-5 space-y-2.5">{db.catalogue.map(c => (
           <div key={c.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line px-4 py-3 text-sm">
-            <span><span className="font-medium text-cream">{c.name}</span><span className="block text-xs text-muted2">{c.category} · R{c.price.toLocaleString("en-ZA")} · {c.composition.join(" · ")}</span></span>
-            <button onClick={() => openCat(c)} className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-xs hover:bg-white/5"><Pencil className="h-3.5 w-3.5" />Edit</button>
+            <span><span className="font-medium text-ink">{c.name}</span><span className="block text-xs text-muted">{c.category} · R{c.price.toLocaleString("en-ZA")} · {c.composition.join(" · ")}</span></span>
+            <button onClick={() => openCat(c)} className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-xs hover:bg-black/[0.04]"><Pencil className="h-3.5 w-3.5" />Edit</button>
           </div>))}</div>
       </section>
 
-      <section className={cardCls + " border-red-900/60 p-6"}>
-        <h3 className="font-serif text-xl text-red-200">Demo data</h3>
-        <p className="mt-2 text-sm text-muted2">Reset restores the seeded demo members, enquiries, plans and settings in this browser. Your current session is cleared.</p>
-        <button onClick={() => setConfirmReset(true)} className="mt-4 inline-flex items-center gap-2 rounded-full border border-red-800 px-5 py-2.5 text-sm font-semibold text-red-200 hover:bg-red-950/50"><RotateCcw className="h-4 w-4" />Reset demo data</button>
+      <section className={cardCls + " border-red-300 p-6"}>
+        <h3 className="font-display text-xl text-red-800">Site data</h3>
+        <p className="mt-2 text-sm text-muted">Reset restores the default members, enquiries, Membership Plan and settings in this browser. Your current session is cleared.</p>
+        <button onClick={() => setConfirmReset(true)} className="mt-4 inline-flex items-center gap-2 rounded-full border border-red-300 px-5 py-2.5 text-sm font-semibold text-red-800 hover:bg-red-50"><RotateCcw className="h-4 w-4" />Reset site data</button>
       </section>
 
       <Modal open={!!editingCat} onClose={() => setEditingCat(null)} title={`Edit — ${editingCat?.name}`}>
@@ -77,9 +77,9 @@ export default function AdminSettings() {
           <button type="submit" className={btnPrimary}>Save listing</button>
         </form>
       </Modal>
-      <Modal open={confirmReset} onClose={() => setConfirmReset(false)} title="Reset demo data?">
-        <p className="text-sm text-muted2 leading-relaxed">This clears all demo changes in this browser (members, enquiries, settings, session) and restores the original seed data. This cannot be undone.</p>
-        <div className="mt-5 flex gap-3"><button onClick={() => { resetDemo(); setConfirmReset(false); flash("Demo data reset."); window.location.href = "/admin/login"; }} className="rounded-full bg-red-700 px-6 py-3 text-sm font-semibold text-white hover:bg-red-600">Yes, reset demo data</button><button onClick={() => setConfirmReset(false)} className={btnGhost}>Cancel</button></div>
+      <Modal open={confirmReset} onClose={() => setConfirmReset(false)} title="Reset site data?">
+        <p className="text-sm text-muted leading-relaxed">This clears all changes saved in this browser (members, enquiries, settings, session) and restores the original default data. This cannot be undone.</p>
+        <div className="mt-5 flex gap-3"><button onClick={() => { resetDemo(); setConfirmReset(false); flash("Site data reset."); window.location.href = "/admin/login"; }} className="rounded-full bg-red-700 px-6 py-3 text-sm font-semibold text-white hover:bg-red-600">Yes, reset site data</button><button onClick={() => setConfirmReset(false)} className={btnGhost}>Cancel</button></div>
       </Modal>
       <Toast msg={toast} />
     </div>

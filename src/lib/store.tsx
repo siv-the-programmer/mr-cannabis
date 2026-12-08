@@ -1,7 +1,7 @@
 "use client";
 import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
-import type { DB, Member, Enquiry } from "./types";
-import { seedDB, ADMIN } from "./data";
+import type { DB, Member, Enquiry, GpsFix } from "./types";
+import { seedDB, ADMIN, PLANS } from "./data";
 
 const KEY = "mr-cannabis-db-v1";
 type Ctx = {
@@ -15,6 +15,8 @@ type Ctx = {
   setMemberStatus: (id: string, status: Member["status"], reason?: string) => void;
   updateMember: (id: string, patch: Partial<Member>) => void;
   createEnquiry: (items: Enquiry["items"], note: string) => Enquiry;
+  dispatchEnquiry: (id: string, by: string) => void;
+  completeDelivery: (id: string, by: string, via: "Camera QR scan" | "QR code entered manually", gps?: GpsFix | null, gpsNote?: string) => string | null;
   resetDemo: () => void;
 };
 const DemoCtx = createContext<Ctx | null>(null);
@@ -28,7 +30,22 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
   const [db, setDbState] = useState<DB>(() => seedDB());
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    try { const raw = localStorage.getItem(KEY); if (raw) setDbState(JSON.parse(raw)); } catch {}
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as DB;
+        // One-plan migration: collapse any legacy multi-tier demo data to the single Membership Plan.
+        const legacy = !parsed.plans || parsed.plans.length !== 1 || parsed.plans[0]?.id !== "club" || parsed.plans[0]?.name !== "Membership Plan";
+        if (legacy) {
+          const oldPrice = parsed.plans?.find(x => x.id === "club")?.displayPrice;
+          parsed.plans = PLANS.map(x => ({ ...x, benefits: [...x.benefits], ...(oldPrice && oldPrice !== "To be confirmed" ? { displayPrice: oldPrice } : {}) }));
+          (parsed.members || []).forEach(m => { m.planId = "club"; });
+        }
+        if (parsed.settings?.announcement?.includes("demonstration website")) parsed.settings.announcement = "Welcome to the Mr Cannabis Members Club — browse the menu, apply for membership, and enquire via WhatsApp.";
+        (parsed.enquiries || []).forEach(e => { if (e.source?.startsWith("Demo portal")) e.source = "Portal enquiry (recorded before WhatsApp handoff)"; });
+        setDbState(parsed);
+      }
+    } catch {}
     setReady(true);
   }, []);
   useEffect(() => { if (ready) try { localStorage.setItem(KEY, JSON.stringify(db)); } catch {} }, [db, ready]);
@@ -41,8 +58,8 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
     loginMember(idOrEmail, pw) {
       const v = idOrEmail.trim().toLowerCase();
       const m = db.members.find(x => x.email.toLowerCase() === v || x.username.toLowerCase() === v);
-      if (!m) return "No demo account found with that email or username.";
-      if (m.passwordDemo !== pw) return "Incorrect password for this demo account.";
+      if (!m) return "No account found with that email or username.";
+      if (m.passwordDemo !== pw) return "Incorrect password for this account.";
       setDB(d => { d.session = { memberDbId: m.id, role: "member" }; return d; });
       return null;
     },
@@ -50,7 +67,7 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
       if (email.trim().toLowerCase() === ADMIN.email && pw === ADMIN.password) {
         setDB(d => { d.session = { memberDbId: null, role: "admin" }; return d; }); return null;
       }
-      return "Incorrect admin email or password. Use the demo credentials shown on the login page.";
+      return "Incorrect admin email or password. Check the spelling and try again.";
     },
     logout() { setDB(d => { d.session = null; return d; }); },
     approveMember(id) {
@@ -86,16 +103,43 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
         customerName: `${member.firstName} ${member.lastName}`, membershipNumber: member.membershipNumber, memberId: member.memberId,
         phone: member.phone, email: member.email, date: new Date().toISOString(),
         items, note, status: "New", adminNotes: [],
-        source: "Demo portal enquiry (recorded locally before WhatsApp handoff)",
+        source: "Portal enquiry (recorded before WhatsApp handoff)",
       };
       setDB(d => {
         d.nextEnquirySeq++;
         d.enquiries.unshift(created);
         d.communications.unshift({ id: `comm-${Date.now()}`, customer: created.customerName, type: "Portal enquiry prepared (WhatsApp handoff)", date: created.date, reference: ref, notes: "Recorded locally before opening WhatsApp. Delivery is confirmed only if the customer presses Send in WhatsApp.", status: "New" });
-        notify(d, member.id, "Enquiry recorded", `Enquiry ${ref} was recorded in the demo portal. Open WhatsApp and press Send to send it to Mr Cannabis.`, "Enquiry recorded");
+        notify(d, member.id, "Enquiry recorded", `Enquiry ${ref} was recorded in your portal. Open WhatsApp and press Send to send it to Mr Cannabis.`, "Enquiry recorded");
         return d;
       });
       return created;
+    },
+    dispatchEnquiry(id, by) {
+      setDB(d => {
+        const e = d.enquiries.find(x => x.id === id); if (!e || e.status === "Delivered") return d;
+        e.status = "Out for delivery";
+        e.delivery = { status: "Out for delivery", dispatchedAt: new Date().toISOString(), dispatchedBy: by };
+        const c = d.communications.find(x => x.reference === e.ref); if (c) c.status = "Out for delivery";
+        notify(d, e.memberDbId, "Your delivery is on its way", `Enquiry ${e.ref} is out for delivery. Have your phone ready — open your digital member card in the portal and show the QR code when the courier arrives.`, "Delivery update");
+        return d;
+      });
+    },
+    completeDelivery(id, by, via, gps, gpsNote) {
+      const target = db.enquiries.find(x => x.id === id);
+      if (!target) return "Enquiry not found.";
+      if (target.status === "Delivered") return `Enquiry ${target.ref} is already marked delivered.`;
+      setDB(d => {
+        const e = d.enquiries.find(x => x.id === id); if (!e) return d;
+        const now = new Date().toISOString();
+        e.status = "Delivered";
+        e.delivery = { ...(e.delivery ?? {}), status: "Delivered", dispatchedAt: e.delivery?.dispatchedAt ?? now, dispatchedBy: e.delivery?.dispatchedBy ?? by, deliveredAt: now, deliveredBy: by, verifiedVia: via, gps: gps ?? null, gpsNote };
+        e.adminNotes.push({ date: now, text: `Delivery completed — verified by ${via.toLowerCase()}${gps ? ` · GPS ${gps.lat.toFixed(5)}, ${gps.lng.toFixed(5)} (±${Math.round(gps.accuracyM)} m)` : " · GPS not captured"}` });
+        const c = d.communications.find(x => x.reference === e.ref); if (c) c.status = "Delivered";
+        else d.communications.unshift({ id: `comm-${Date.now()}`, customer: e.customerName, type: "Delivery completed — QR verified", date: now, reference: e.ref, notes: `Verified by ${via}. ${gps ? `GPS ${gps.lat.toFixed(5)}, ${gps.lng.toFixed(5)} (±${Math.round(gps.accuracyM)} m).` : gpsNote || "No GPS fix recorded."}`, status: "Delivered" });
+        notify(d, e.memberDbId, "Delivery completed", `Your enquiry ${e.ref} was delivered and verified by QR scan${gps ? ` at ${gps.lat.toFixed(5)}, ${gps.lng.toFixed(5)}` : ""}. Thank you — see Enquiry History for the delivery record.`, "Delivery completed");
+        return d;
+      });
+      return null;
     },
     resetDemo() { const s = seedDB(); setDbState(s); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} },
   };

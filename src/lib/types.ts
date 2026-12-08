@@ -1,5 +1,14 @@
 export type MemberStatus = "Pending" | "Under Review" | "Approved" | "Rejected" | "Suspended";
-export type EnquiryStatus = "New" | "Reviewing" | "Responded" | "Closed";
+export type EnquiryStatus = "New" | "Reviewing" | "Responded" | "Out for delivery" | "Delivered" | "Closed";
+
+export interface GpsFix { lat: number; lng: number; accuracyM: number; capturedAt: string; }
+export interface DeliveryRecord {
+  status: "Preparing" | "Out for delivery" | "Delivered";
+  dispatchedAt?: string; dispatchedBy?: string;
+  deliveredAt?: string; deliveredBy?: string;
+  verifiedVia?: "Camera QR scan" | "QR code entered manually";
+  gps?: GpsFix | null; gpsNote?: string;
+}
 
 export interface Member {
   id: string;
@@ -28,7 +37,8 @@ export interface Enquiry {
   phone: string; email: string;
   date: string; items: EnquiryItem[]; note: string;
   status: EnquiryStatus; adminNotes: { date: string; text: string }[];
-  source: "Demo portal enquiry (recorded locally before WhatsApp handoff)";
+  delivery?: DeliveryRecord;
+  source: "Portal enquiry (recorded before WhatsApp handoff)";
 }
 export interface AppNotification {
   id: string; memberDbId: string | null; // null = announcement to all
@@ -46,6 +56,7 @@ export interface CatalogueItem {
   id: string; name: string; price: number; category: string;
   composition: string[]; extras: string[];
   description: string; badge?: string; featured?: boolean; hue: number;
+  image?: string; // local photo under /public/images (see catalogueImage fallback in data.ts)
 }
 export interface Settings {
   businessName: string;

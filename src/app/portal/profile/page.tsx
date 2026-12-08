@@ -18,9 +18,9 @@ export default function PortalProfile() {
     if (!f.firstName.trim()) er.firstName = "First name is required.";
     if (!f.lastName.trim()) er.lastName = "Last name is required.";
     if (!isEmail(f.email)) er.email = "Please enter a valid email address.";
-    if (db.members.some(x => x.id !== m.id && x.email.toLowerCase() === f.email.trim().toLowerCase())) er.email = "Another demo account uses this email.";
+    if (db.members.some(x => x.id !== m.id && x.email.toLowerCase() === f.email.trim().toLowerCase())) er.email = "Another account uses this email.";
     if (!isPhone(f.phone)) er.phone = "Please enter a valid mobile number.";
-    if (db.members.some(x => x.id !== m.id && x.username.toLowerCase() === f.username.trim().toLowerCase())) er.username = "Another demo account uses this username.";
+    if (db.members.some(x => x.id !== m.id && x.username.toLowerCase() === f.username.trim().toLowerCase())) er.username = "Another account uses this username.";
     setErrs(er); if (Object.keys(er).length) return;
     updateMember(m.id, { firstName: f.firstName.trim(), lastName: f.lastName.trim(), email: f.email.trim().toLowerCase(), phone: f.phone.trim(), username: f.username.trim().toLowerCase(), city: f.city.trim() });
     setToast("Profile saved — your card and portal reflect the changes.");
@@ -29,8 +29,8 @@ export default function PortalProfile() {
   return (
     <form onSubmit={save} className={cardCls + " p-6"}>
       <div className="flex items-center gap-4">
-        <span className="grid h-16 w-16 place-items-center rounded-full text-xl font-bold text-cream" style={{ background: `hsl(${m.avatarHue} 35% 28%)` }}>{initials(f.firstName || m.firstName, f.lastName || m.lastName)}</span>
-        <div><h2 className="font-serif text-2xl text-cream">Edit profile</h2><p className="text-xs text-muted2">Avatar shows your initials in this demo. Membership number & Member ID cannot be changed.</p></div>
+        <span className="grid h-16 w-16 place-items-center rounded-full text-xl font-bold text-white" style={{ background: `hsl(${m.avatarHue} 18% 32%)` }}>{initials(f.firstName || m.firstName, f.lastName || m.lastName)}</span>
+        <div><h2 className="font-display text-2xl text-ink">Edit profile</h2><p className="text-xs text-muted">Your initials are shown until a profile picture is added. Membership number & Member ID cannot be changed.</p></div>
       </div>
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <Field label="First name *" error={errs.firstName}><input className={inputCls} value={f.firstName} onChange={e => set("firstName", e.target.value)} /></Field>

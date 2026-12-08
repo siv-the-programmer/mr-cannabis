@@ -7,55 +7,58 @@ export const CONFIG = {
 };
 
 export const CATALOGUE: CatalogueItem[] = [
-  { id:"continental", name:"Continental Combo", price:2000, category:"Combos", featured:true, badge:"Best Value", hue:145,
+  { id:"continental", name:"Continental Combo", price:2000, category:"Combos", featured:true, badge:"Best Value", hue:145, image:"/images/bud-dark.jpg",
     composition:["5g Split Indoor","5g Triple A Indoor","50g Lemon Skunk","50g Diesel Duff","20g Grape Pie"],
     extras:["1 Indoor Trim Pre Roll","1 lighter"],
     description:"The full Continental selection as listed on the Mr Cannabis flyer. Confirm details with our team before sending your enquiry." },
-  { id:"indica", name:"Indica Combo", price:800, category:"Combos", hue:160,
+  { id:"indica", name:"Indica Combo", price:800, category:"Combos", hue:160, image:"/images/frosty-purple.jpg",
     composition:["50g Diesel Duff"], extras:["1 Indoor Mix Trim Pre Roll","1 lighter"],
     description:"Indica Combo as listed on the flyer." },
-  { id:"whole-moth", name:"Whole Moth Combo", price:1000, category:"Combos", hue:120,
+  { id:"whole-moth", name:"Whole Moth Combo", price:1000, category:"Combos", hue:120, image:"/images/plant-dark.jpg",
     composition:["50g Candy Gilato","50g Lemon Skunk"], extras:["1 Indoor Mix Trim Pre Roll","1 lighter"],
     description:"Whole Moth Combo as listed on the flyer." },
-  { id:"stew", name:"Stew Combo", price:600, category:"Combos", hue:95,
+  { id:"stew", name:"Stew Combo", price:600, category:"Combos", hue:95, image:"/images/joint-buds.jpg",
     composition:["50g Candy Gilato"], extras:["1 Indoor Mix Trim Pre Roll","1 lighter"],
     description:"Stew Combo as listed on the flyer." },
-  { id:"durban-poison", name:"Durban Poison", price:800, category:"Single Strains", hue:45,
+  { id:"durban-poison", name:"Durban Poison", price:800, category:"Single Strains", hue:45, image:"/images/bud-sunlight.jpg",
     composition:["50g Durban Poison"], extras:["1 Indoor Mix Trim Pre Roll","1 lighter"],
     description:"Durban Poison — 50g as listed on the flyer." },
-  { id:"mzansi-safari", name:"Mzansi Safari Combo", price:1000, category:"Combos", featured:true, hue:130,
+  { id:"mzansi-safari", name:"Mzansi Safari Combo", price:1000, category:"Combos", featured:true, hue:130, image:"/images/bud-block.jpg",
     composition:["20g Grape Pie","10g Durban Poison","20g Banana Haze","10g Diesel Duff","10g Lemon Skunk"],
     extras:["3 Indoor Mix Trim Pre Rolls","1 lighter"],
     description:"Mzansi Safari Combo as listed on the flyer." },
-  { id:"top5", name:"Top 5 Combo", price:800, category:"Combos", hue:175,
+  { id:"top5", name:"Top 5 Combo", price:800, category:"Combos", hue:175, image:"/images/frosty-macro.jpg",
     composition:["10g Durban Poison","10g Grape Pie","10g Banana Haze","10g Diesel Duff","10g Lemon Skunk"],
     extras:["2 Indoor Mix Trim Pre Rolls","1 lighter"],
     description:"Top 5 Combo as listed on the flyer." },
-  { id:"ccm", name:'CCM "The Combination"', price:600, category:"Combos", hue:110,
+  { id:"ccm", name:'CCM "The Combination"', price:600, category:"Combos", hue:110, image:"/images/table-prep.jpg",
     composition:["10g Lemon Skunk","10g Durban Poison","10g Banana Haze","10g Candy Gilato"],
     extras:["1 Indoor Mix Trim Pre Roll","1 lighter"],
     description:'CCM "The Combination" as listed on the flyer.' },
-  { id:"big-boy", name:"Big Boy Combination", price:600, category:"Combos", hue:190,
+  { id:"big-boy", name:"Big Boy Combination", price:600, category:"Combos", hue:190, image:"/images/bud-tip.jpg",
     composition:["10g Diesel Duff","10g Blackwater","10g Chem Dawg"],
     extras:["1 Indoor Mix Trim Pre Roll","1 lighter"],
     description:"Big Boy Combination as listed on the flyer." },
-  { id:"bafana", name:"Bafana Bafana Combo", price:500, category:"Combos", hue:80,
+  { id:"bafana", name:"Bafana Bafana Combo", price:500, category:"Combos", hue:80, image:"/images/plant-purple.jpg",
     composition:["10g Banana Haze","10g Lemon Skunk","10g Durban Poison"],
     extras:["1 Indoor Mix Trim Pre Roll","1 lighter"],
     description:"Bafana Bafana Combo as listed on the flyer." },
-  { id:"akila", name:"Akila Combo", price:450, category:"Combos", hue:65,
+  { id:"akila", name:"Akila Combo", price:450, category:"Combos", hue:65, image:"/images/hands-roll.jpg",
     composition:["10g Lemon","10g OG Kush","10g Candy Gilato"],
     extras:["1 Indoor Mix Trim Pre Roll","1 lighter"],
     description:"Akila Combo as listed on the flyer." },
-  { id:"lemon-skunk", name:"Lemon Skunk", price:700, category:"Single Strains", hue:55, badge:"Sativa Strain",
+  { id:"lemon-skunk", name:"Lemon Skunk", price:700, category:"Single Strains", hue:55, image:"/images/frosty-bud.jpg", badge:"Sativa Strain",
     composition:["Sativa Strain","50g Lemon Skunk"], extras:["2 Indoor Trim","1 lighter"],
     description:"Lemon Skunk — Sativa Strain, as listed on the flyer." },
 ];
 
+/** Fallback photos by listing id — covers demo databases saved in localStorage before images existed. */
+export const IMAGE_BY_ID: Record<string, string> = Object.fromEntries(CATALOGUE.map(c => [c.id, c.image ?? "/images/bud-dark.jpg"]));
+export const catalogueImage = (c: { id: string; image?: string }) => c.image ?? IMAGE_BY_ID[c.id] ?? "/images/bud-dark.jpg";
+
+/** There is exactly one plan: the Membership Plan. Edit it in Admin → Membership Plan. */
 export const PLANS: Plan[] = [
-  { id:"club", name:"Club Member", description:"Demonstration membership tier. Final benefits and pricing are confirmed by Mr Cannabis before launch.", benefits:["Digital membership card","Member portal access","Catalogue enquiry facility","Member notifications"], displayPrice:"To be confirmed", enabled:true, featured:true },
-  { id:"club-plus", name:"Club Member Plus", description:"Illustrative enhanced demo tier — edit in Admin → Membership Plans.", benefits:["Digital membership card","Member portal access","Catalogue enquiry facility","Priority support responses (demo)"], displayPrice:"To be confirmed", enabled:true },
-  { id:"founding", name:"Founding Member", description:"Illustrative founding demo tier — not a confirmed offer.", benefits:["Digital membership card","Founding member recognition (demo)"], displayPrice:"To be confirmed", enabled:false },
+  { id:"club", name:"Membership Plan", description:"The single Mr Cannabis membership. One plan for every member — final pricing is confirmed by Mr Cannabis before launch.", benefits:["Digital membership card with QR code","Member portal access","Catalogue enquiries via WhatsApp","QR-verified delivery at your door","Member notifications"], displayPrice:"To be confirmed", enabled:true, featured:true },
 ];
 
 export const STAFF: StaffMember[] = [
@@ -105,30 +108,34 @@ export function seedDB(): DB {
       applicationRef: `MC-APP-2026-${String(100 + i).padStart(4, "0")}`,
       firstName: s[0], lastName: s[1], email: s[2], phone: s[3], city: s[4],
       dob: dobs[i], username: (s[6] as string) + "", passwordDemo: "Demo1234!",
-      status: s[5] as Member["status"], planId: i % 4 === 0 ? "club-plus" : "club",
+      status: s[5] as Member["status"], planId: "club",
       applicationDate: appDate,
       approvedDate: approved ? appDate : undefined, joinDate: approved ? appDate : undefined,
-      rejectionReason: s[5] === "Rejected" ? "Demo note: incomplete information provided — please contact support to re-apply." : undefined,
+      rejectionReason: s[5] === "Rejected" ? "Incomplete information provided — please contact support to re-apply." : undefined,
       internalNotes: [], avatarHue: (i * 37) % 360,
       timeline: [{ date: appDate, text: "Application submitted" }, ...(approved ? [{ date: appDate, text: `Approved — membership ${`MC-${num}`}` }] : [])],
     };
   });
   const item = (id: string) => CATALOGUE.find(c => c.id === id)!;
-  const enq = (n: number, m: Member, ids: string[], status: DB["enquiries"][number]["status"], daysAgo: number, note = ""): DB["enquiries"][number] => ({
-    id: `enq-${n}`, ref: `MC-ENQ-2026-${String(2000 + n).padStart(4, "0")}`,
-    memberDbId: m.id, customerName: `${m.firstName} ${m.lastName}`,
-    membershipNumber: m.membershipNumber, memberId: m.memberId,
-    phone: m.phone, email: m.email,
-    date: new Date(Date.now() - daysAgo * 864e5).toISOString(),
-    items: ids.map(id => ({ name: item(id).name, price: item(id).price, qty: 1 })),
-    note, status, adminNotes: [], source: "Demo portal enquiry (recorded locally before WhatsApp handoff)",
-  });
+  const enq = (n: number, m: Member, ids: string[], status: DB["enquiries"][number]["status"], daysAgo: number, note = ""): DB["enquiries"][number] => {
+    const date = new Date(Date.now() - daysAgo * 864e5).toISOString();
+    return {
+      id: `enq-${n}`, ref: `MC-ENQ-2026-${String(2000 + n).padStart(4, "0")}`,
+      memberDbId: m.id, customerName: `${m.firstName} ${m.lastName}`,
+      membershipNumber: m.membershipNumber, memberId: m.memberId,
+      phone: m.phone, email: m.email, date,
+      items: ids.map(id => ({ name: item(id).name, price: item(id).price, qty: 1 })),
+      note, status, adminNotes: [],
+      ...(status === "Out for delivery" ? { delivery: { status: "Out for delivery" as const, dispatchedAt: date, dispatchedBy: "Mr Cannabis Owner" } } : {}),
+      source: "Portal enquiry (recorded before WhatsApp handoff)",
+    };
+  };
   const approvedMembers = members.filter(m => m.status === "Approved");
   const enquiries = [
     enq(1, approvedMembers[0], ["continental"], "New", 0, "Please confirm availability."),
     enq(2, approvedMembers[1], ["akila","bafana"], "Reviewing", 1),
     enq(3, approvedMembers[2], ["lemon-skunk"], "Responded", 2, "Interested in the Lemon Skunk listing."),
-    enq(4, approvedMembers[3], ["mzansi-safari"], "New", 1),
+    enq(4, approvedMembers[3], ["mzansi-safari"], "Out for delivery", 1),
     enq(5, approvedMembers[4], ["top5"], "Closed", 5),
     enq(6, approvedMembers[5], ["durban-poison"], "Reviewing", 3),
     enq(7, approvedMembers[6], ["ccm"], "New", 0),
@@ -136,25 +143,25 @@ export function seedDB(): DB {
     enq(9, approvedMembers[8], ["big-boy"], "New", 2),
     enq(10, approvedMembers[9], ["stew"], "Closed", 8),
     enq(11, approvedMembers[10], ["indica"], "Reviewing", 4),
-    enq(12, approvedMembers[0], ["akila"], "New", 0, "Demo enquiry created for testing the admin view."),
+    enq(12, approvedMembers[0], ["akila"], "New", 0, "Please confirm availability."),
   ];
   const notifications: DB["notifications"] = [
     { id:"n1", memberDbId:"mem-1", title:"Welcome to Mr Cannabis Members Club", body:"Your membership is approved. Your digital member card is available in your portal.", type:"Application approved", date:new Date().toISOString(), read:false },
-    { id:"n2", memberDbId:"mem-1", title:"Enquiry recorded", body:"Enquiry MC-ENQ-2026-2001 was recorded in the demo portal. Remember to press Send in WhatsApp to send it to us.", type:"Enquiry recorded", date:new Date().toISOString(), read:false },
-    { id:"n3", memberDbId:null, title:"Members Club announcement (demo)", body:"This is a demonstration announcement. Catalogue details on this site must be confirmed with Mr Cannabis before any live launch.", type:"Announcement", date:new Date(Date.now()-864e5).toISOString(), read:true },
+    { id:"n2", memberDbId:"mem-1", title:"Enquiry recorded", body:"Enquiry MC-ENQ-2026-2001 was recorded in your portal. Remember to press Send in WhatsApp to send it to us.", type:"Enquiry recorded", date:new Date().toISOString(), read:false },
+    { id:"n3", memberDbId:null, title:"Members Club announcement", body:"Welcome to the club. Browse the current menu — catalogue details are confirmed with Mr Cannabis on WhatsApp.", type:"Announcement", date:new Date(Date.now()-864e5).toISOString(), read:true },
     { id:"n4", memberDbId:"mem-2", title:"Application received", body:"Your membership application was received and is pending review.", type:"Application received", date:new Date(Date.now()-864e5*2).toISOString(), read:false },
-    { id:"n5", memberDbId:"mem-3", title:"Application update", body:"Your application was not approved in this demo. See the membership page for the admin note.", type:"Application rejected", date:new Date(Date.now()-864e5*3).toISOString(), read:true },
+    { id:"n5", memberDbId:"mem-3", title:"Application update", body:"Your application was not approved. See the membership page for the admin note.", type:"Application rejected", date:new Date(Date.now()-864e5*3).toISOString(), read:true },
   ];
   const communications: DB["communications"] = enquiries.slice(0, 8).map((e, i) => ({
-    id: `comm-${i+1}`, customer: e.customerName, type: i % 2 ? "WhatsApp handoff prepared (demo)" : "Portal enquiry recorded",
-    date: e.date, reference: e.ref, notes: "Recorded locally in the frontend demo. WhatsApp delivery is not confirmed by this system — the customer sends the message manually in WhatsApp.",
+    id: `comm-${i+1}`, customer: e.customerName, type: i % 2 ? "WhatsApp handoff prepared" : "Portal enquiry recorded",
+    date: e.date, reference: e.ref, notes: "Recorded when the member prepared the enquiry. The WhatsApp message is sent by the member manually in WhatsApp.",
     status: e.status,
   }));
   return {
     members, enquiries, notifications, plans: PLANS, staff: STAFF, communications, catalogue: CATALOGUE,
     settings: {
       businessName: "Mr Cannabis", whatsappDisplay: "069 280 3838", whatsappIntl: "27692803838",
-      contactEmail: "hello@mrcannabis.co.za", announcement: "Welcome to the Mr Cannabis Members Club — demonstration website. Catalogue details must be confirmed before launch.",
+      contactEmail: "hello@mrcannabis.co.za", announcement: "Welcome to the Mr Cannabis Members Club — browse the menu, apply for membership, and enquire via WhatsApp.",
       announcementEnabled: true, footerText: "Premium cannabis lifestyle brand and private members community, Cape Town, South Africa.",
       minimumAge: 18, promotionEnabled: false,
       promotionText: "December promotion (dates to be confirmed by the owner — disabled by default)",
@@ -164,12 +171,12 @@ export function seedDB(): DB {
 }
 export const ADMIN = { email: "admin@mrcannabis.co.za", password: "Admin1234!" };
 export const FAQS = [
-  { q:"What is the Mr Cannabis Members Club?", a:"The Members Club is the private community area of this website. You register, your application is reviewed, and once approved you receive a membership number and a digital member card for use in the member portal. This demonstration build does not process payments or fulfil orders." },
+  { q:"What is the Mr Cannabis Members Club?", a:"The Members Club is the private community area of this website. You register, your application is reviewed, and once approved you receive a membership number and a digital member card for use in the member portal. No payment is taken on this website — enquiries are confirmed with you on WhatsApp." },
   { q:"How do I join?", a:"Create an account on the Registration page, complete all steps, and accept the privacy notice and membership terms. Your application starts as Pending Review. In production, membership is only confirmed after identity and eligibility checks required by law have been completed by the business." },
   { q:"What does my membership number do?", a:"Your membership number (for example MC-1001) and Member ID identify your account in the portal and are automatically included when you prepare a catalogue enquiry. You never need to type them manually." },
   { q:"How does the catalogue enquiry work?", a:"Browse the Menu, add listings to your enquiry, review the prepared message, then open WhatsApp. The message is pre-filled with your account details and an enquiry reference — you must press Send in WhatsApp yourself. Opening WhatsApp does not by itself submit anything." },
-  { q:"What is the digital member card?", a:"A demonstration credential shown in your portal. It is not a legal permit or authorisation to purchase cannabis. Always confirm the business's current legal operating model before any live activity." },
+  { q:"What is the digital member card?", a:"Your membership credential in your portal, with a QR code. It is not a legal permit or authorisation to purchase cannabis. At delivery, open your card and show the QR — the courier scans it to verify you before marking the delivery complete." },
   { q:"Can I change my details later?", a:"Yes — approved and pending members can edit their profile in the portal. Your membership number and internal Member ID cannot be changed." },
   { q:"How do I contact Mr Cannabis?", a:"Use the Contact page or WhatsApp on 069 280 3838 (international: +27 69 280 3838). Please include your enquiry reference if you have one." },
-  { q:"Is this a live shop?", a:"No. This first phase is a frontend demonstration. There is no checkout, payment processing, dispatch or fulfilment. Actual commercial operations must only be enabled after the legal operating model has been independently reviewed and approved." },
+  { q:"How do I pay?", a:"No card payment is taken on this website. Prepare your enquiry here, send it on WhatsApp (you press Send), and Mr Cannabis confirms availability, the total and payment arrangements with you directly. At delivery your courier scans the QR on your member card to complete the handover." },
 ];
